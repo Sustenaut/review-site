@@ -42,7 +42,7 @@
     }
   ],
   "deploy": {
-    "providers": [{"distribution": "pubdeploy", "wheel": "https://github.com/Sustenaut/pubdeploy/releases/download/v0.5.0/pubdeploy-0.5.0-py3-none-any.whl", "sha256": "320d68e081c674457294e6ed3a6c8ab9e2606ca4a2946c252a34021b62dc70cd"}, {"distribution": "pubsec", "wheel": "https://github.com/Sustenaut/pubsec/releases/download/v0.3.0/pubsec-0.3.0-py3-none-any.whl", "sha256": "a9036c741e29098cdd04baf64c7873e0ff1dd6e7bde12e9671a3940370724e18"}],
+    "providers": [{"distribution": "pubdeploy", "wheel": "https://github.com/Sustenaut/pubdeploy/releases/download/v0.13.0/pubdeploy-0.13.0-py3-none-any.whl", "sha256": "ccc392905032f2ed68d7771a9a26001c4db344f4bc6704f4b5362233f989509a"}, {"distribution": "pubsec", "wheel": "https://github.com/Sustenaut/pubsec/releases/download/v0.6.0/pubsec-0.6.0-py3-none-any.whl", "sha256": "4fbc536063c635c7cf86543ee15da625bf9f6da3114502674d4983964ff245e6"}],
     "namespace": "review",
     "host": "review.sustenaut.eu",
     "workflow": "deploy.yml",
