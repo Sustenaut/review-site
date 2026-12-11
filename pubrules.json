@@ -14,36 +14,51 @@
     ],
     "tags": false
   },
-  "secrets": [
-    {
-      "from": "sustenaut-deploy-ssh-key",
-      "to": "SUSTENAUT_DEPLOY_SSH_KEY",
-      "kind": "secret"
-    },
-    {
-      "from": "TS_GH_OAUTH_CLIENT_ID",
-      "to": "TS_GH_OAUTH_CLIENT_ID",
-      "kind": "secret"
-    },
-    {
-      "from": "TS_GH_OAUTH_SECRET",
-      "to": "TS_GH_OAUTH_SECRET",
-      "kind": "secret"
-    },
-    {
-      "from": "sustenaut-server",
-      "to": "SUSTENAUT_SERVER",
-      "kind": "variable"
-    },
-    {
-      "from": "sustenaut-known-hosts",
-      "to": "SUSTENAUT_KNOWN_HOSTS",
-      "kind": "variable"
-    }
-  ],
+  "bitwarden": {
+    "version": 1,
+    "project": "Sustenaut",
+    "to_github": [
+      {
+        "from": "sustenaut-deploy-ssh-key",
+        "to": "SUSTENAUT_DEPLOY_SSH_KEY",
+        "kind": "secret"
+      },
+      {
+        "from": "TS_GH_OAUTH_CLIENT_ID",
+        "to": "TS_GH_OAUTH_CLIENT_ID",
+        "kind": "secret"
+      },
+      {
+        "from": "TS_GH_OAUTH_SECRET",
+        "to": "TS_GH_OAUTH_SECRET",
+        "kind": "secret"
+      },
+      {
+        "from": "sustenaut-server",
+        "to": "SUSTENAUT_SERVER",
+        "kind": "variable"
+      },
+      {
+        "from": "sustenaut-known-hosts",
+        "to": "SUSTENAUT_KNOWN_HOSTS",
+        "kind": "variable"
+      }
+    ]
+  },
   "deploy": {
     "version": 2,
-    "providers": [{"distribution": "pubdeploy", "wheel": "https://github.com/Sustenaut/pubdeploy/releases/download/v0.14.1/pubdeploy-0.14.1-py3-none-any.whl", "sha256": "c9383a88f8908d9b7e14a583353a09d574c7ea731b46033fa3f8fcdddc79ee95"}, {"distribution": "pubsec", "wheel": "https://github.com/Sustenaut/pubsec/releases/download/v0.6.1/pubsec-0.6.1-py3-none-any.whl", "sha256": "e4864da64905775bc426483c6a8c723df0a315a8c3283ab4f2e6190fa6b93c96"}],
+    "providers": [
+      {
+        "distribution": "pubdeploy",
+        "wheel": "https://github.com/Sustenaut/pubdeploy/releases/download/v0.18.0/pubdeploy-0.18.0-py3-none-any.whl",
+        "sha256": "a72b7acf12cff2c73d9460032d8d0f69c0fa43f12600b823ac5213f53014eca0"
+      },
+      {
+        "distribution": "pubsec",
+        "wheel": "https://github.com/Sustenaut/pubsec/releases/download/v0.8.0/pubsec-0.8.0-py3-none-any.whl",
+        "sha256": "637d5e508a067e6b0b21f9216fa421413ece6229a412e6c68e273aa20f852f7e"
+      }
+    ],
     "namespace": "review",
     "host": "review.sustenaut.eu",
     "workflow": "deploy.yml",
@@ -87,7 +102,11 @@
         "type": "auth.sign-in-client",
         "realm": "team",
         "roles": [
-          {"name": "review", "description": "Review references at review.sustenaut.eu", "set": "review"}
+          {
+            "name": "review",
+            "description": "Review references at review.sustenaut.eu",
+            "set": "review"
+          }
         ],
         "auth": "https://auth.sustenaut.eu/realms/team",
         "domain": "sustenaut.eu",
