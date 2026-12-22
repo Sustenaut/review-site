@@ -22,6 +22,26 @@ Feature: What the pod's load container fetches, where the token may go, and what
     And the file "bundles/e.cbor" holds "E"
     And storage was asked first for "publications/head/publication-0", then for "sources/head/gathered"
 
+  Scenario: Objects named by sha2-384 keep their names, beside the older sha2-256 ones
+    Given a scratch directory
+    And publication 0's tarball holding:
+      | name                                                                                                | data |
+      | objects/pub_sha2-384_vukkv4sqec7pf7koh226ydcqe4wn7vtaosyo2a34tiiskqzbvlahfgmfg5f65ks3qcsqjucixymgi.cbor | A    |
+      | objects/pub_sha2-256_357hbziccvcpja2lx3tevhrxrh7lys7icryn6yu4vvw5wazsbjoa.cbor                      | B    |
+    And the sources index naming "pub_sha2-384_vukkv4sqec7pf7koh226ydcqe4wn7vtaosyo2a34tiiskqzbvlahfgmfg5f65ks3qcsqjucixymga.cbor" in the sources tenant, holding "E"
+    When the load bundles into "bundles"
+    Then the result's "published" is "2"
+    And the result's "cited" is "1"
+    And the directory "bundles" holds:
+      """
+      pub_sha2-256_357hbziccvcpja2lx3tevhrxrh7lys7icryn6yu4vvw5wazsbjoa.cbor
+      pub_sha2-384_vukkv4sqec7pf7koh226ydcqe4wn7vtaosyo2a34tiiskqzbvlahfgmfg5f65ks3qcsqjucixymga.cbor
+      pub_sha2-384_vukkv4sqec7pf7koh226ydcqe4wn7vtaosyo2a34tiiskqzbvlahfgmfg5f65ks3qcsqjucixymgi.cbor
+      """
+    And the file "bundles/pub_sha2-384_vukkv4sqec7pf7koh226ydcqe4wn7vtaosyo2a34tiiskqzbvlahfgmfg5f65ks3qcsqjucixymgi.cbor" holds "A"
+    And the file "bundles/pub_sha2-256_357hbziccvcpja2lx3tevhrxrh7lys7icryn6yu4vvw5wazsbjoa.cbor" holds "B"
+    And the file "bundles/pub_sha2-384_vukkv4sqec7pf7koh226ydcqe4wn7vtaosyo2a34tiiskqzbvlahfgmfg5f65ks3qcsqjucixymga.cbor" holds "E"
+
   Scenario: A tarball entry outside objects is left out
     Given a scratch directory
     And publication 0's tarball holding:

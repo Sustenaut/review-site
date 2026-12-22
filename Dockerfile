@@ -3,10 +3,11 @@
 # the paper extracts are private, so the pod's load container fetches them from storage when it
 # starts (load.py), into a volume the app reads (REVIEW_BUNDLES). So the image is public.
 
-# pub bundles the objects for names. It is the publet-cli release the extracts were signed with,
-# which carries the concept sort.
+# pub bundles the objects for names. v0.8.0 reads objects named by sha2-384 (pub_sha2-384_*.cbor,
+# such as the release attestation objects) as well as the older sha2-256 ones, and carries the
+# concept sort.
 FROM docker.io/library/rust:1-slim AS pub
-ARG PUBLET_REV=v0.2.2
+ARG PUBLET_REV=v0.8.0
 RUN apt-get update && apt-get install -y --no-install-recommends git ca-certificates \
     && rm -rf /var/lib/apt/lists/*
 RUN git clone https://github.com/Sustenaut/publet.git /publet \
