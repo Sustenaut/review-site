@@ -10,7 +10,9 @@ and Sustenaut/business-plan's editors move them:
                                       name to its address in the sources tenant
 
 Each object goes into one directory, which `pub bundle` turns into the bundles the service
-reads names from. Nothing is written but that directory and the bundles, and the token is
+reads names from. An object keeps its file name, `pub_sha2-384_<digest>.cbor` or the older
+`pub_sha2-256_<digest>.cbor`: pub takes the hash algorithm of each object from it, so this
+file only copies names and checks no hashes. Nothing is written but that directory and the bundles, and the token is
 sent only to storage.sustenaut.eu.
 
     python load.py            # in the pod
