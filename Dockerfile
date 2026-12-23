@@ -18,7 +18,7 @@ RUN cargo build --release --locked -p publet-cli
 
 # The service's code, at the release this image is pinned to.
 FROM docker.io/library/debian:stable-slim AS code
-ARG REVIEW_TOOLING_REV=v0.1.4
+ARG REVIEW_TOOLING_REV=v0.2.1
 RUN apt-get update && apt-get install -y --no-install-recommends git ca-certificates \
     && rm -rf /var/lib/apt/lists/*
 RUN git clone --depth 1 --branch "${REVIEW_TOOLING_REV}" https://github.com/Sustenaut/review-tooling.git /src

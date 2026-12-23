@@ -5,7 +5,7 @@ k3s server (shared-infra's `infra/hetzner.tf`), namespace `review`, behind the t
 the same shape as Sustenaut/notebooks: oauth2-proxy in front, signing in with the team realm at
 auth.sustenaut.eu, and the service asking on each request whether the person still has the role
 `review` (the team access page, auth.sustenaut.eu/realms/team/access, is the one list). The code is
-Sustenaut/review-tooling's `review-site/`, at the release the Dockerfile pins (v0.1.4, which has the
+Sustenaut/review-tooling's `review-site/`, at the release the Dockerfile pins (v0.2.1; since v0.1.4 it has the
 login `team+wallet`). This repository is what deploys it.
 
 | Part | What it is |
