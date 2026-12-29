@@ -87,6 +87,7 @@ Feature: What the pod's load container fetches, where the token may go, and what
     Examples:
       | name      | where                      | why                        |
       | ../e.cbor | in the sources tenant      | not a file name            |
+      | ..        | in the sources tenant      | outside the bundle         |
       | e.cbor    | none                       | not uploaded               |
       | e.cbor    | on another host            | outside the sources tenant |
       | e.cbor    | in the publications tenant | outside the sources tenant |

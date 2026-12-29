@@ -28,11 +28,12 @@ ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 PORT=8080 \
     PUB=/usr/local/bin/pub REVIEW_BUNDLES=/app/bundles
 WORKDIR /app
 COPY --from=code /src/requirements.lock /src/review-site/requirements.txt /tmp/
-RUN pip install -r /tmp/requirements.txt -c /tmp/requirements.lock
+RUN pip install --only-binary :all: -r /tmp/requirements.txt -c /tmp/requirements.lock
 COPY --from=pub /publet/target/release/pub /usr/local/bin/pub
 RUN useradd --create-home --uid 1000 app && install -d -o app /app/bundles
-COPY --chown=app --from=code /src/review-site/review/ review/
-COPY --chown=app load.py ./
+# Root-owned: the service reads its code and cannot change it.
+COPY --from=code /src/review-site/review/ review/
+COPY load.py ./
 USER app
 EXPOSE 8080
 CMD ["sh", "-c", "exec uvicorn review.main:app --host 0.0.0.0 --port ${PORT} --proxy-headers --forwarded-allow-ips='*'"]
