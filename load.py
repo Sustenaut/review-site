@@ -54,6 +54,15 @@ def get(url: str, token: str, opener=urllib.request.urlopen) -> bytes:
         raise LoadError(f"{url}: storage answered {e.code}") from None
 
 
+def inside(folder: Path, name: str) -> str:
+    """The path of `name` under `folder`, refused if it would lie anywhere else."""
+    root = os.path.realpath(folder)
+    path = os.path.realpath(os.path.join(root, name))
+    if not path.startswith(root + os.sep):
+        raise LoadError(f"{name!r} would be written outside the bundle's objects")
+    return path
+
+
 def objects(tarball: bytes, into: Path) -> int:
     """Publication 0's tarball holds objects/<name>.cbor: each goes into `into`."""
     count = 0
@@ -62,7 +71,7 @@ def objects(tarball: bytes, into: Path) -> int:
             name = Path(member.name).name
             if not member.isfile() or not name.endswith(".cbor") or member.name != f"objects/{name}":
                 continue
-            (into / name).write_bytes(tar.extractfile(member).read())
+            Path(inside(into, name)).write_bytes(tar.extractfile(member).read())
             count += 1
     return count
 
@@ -76,7 +85,7 @@ def extracts(gathered: dict, token: str, into: Path, fetch=get) -> int:
             raise LoadError(f"{name} is in the sources index but not uploaded")
         if not url.startswith(SOURCES):
             raise LoadError(f"{name} is at {url}, outside the sources tenant")
-        (into / name).write_bytes(fetch(url, token))
+        Path(inside(into, name)).write_bytes(fetch(url, token))
         count += 1
     return count
 
