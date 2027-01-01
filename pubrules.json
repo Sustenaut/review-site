@@ -21,17 +21,20 @@
       {
         "from": "sustenaut-deploy-ssh-key",
         "to": "SUSTENAUT_DEPLOY_SSH_KEY",
-        "kind": "secret"
+        "kind": "secret",
+        "environment": "server"
       },
       {
         "from": "TS_GH_OAUTH_CLIENT_ID",
         "to": "TS_GH_OAUTH_CLIENT_ID",
-        "kind": "secret"
+        "kind": "secret",
+        "environment": "server"
       },
       {
         "from": "TS_GH_OAUTH_SECRET",
         "to": "TS_GH_OAUTH_SECRET",
-        "kind": "secret"
+        "kind": "secret",
+        "environment": "server"
       },
       {
         "from": "sustenaut-server",
