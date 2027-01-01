@@ -4,7 +4,7 @@ on: { schedule: [{ cron: '*/30 * * * *' }], workflow_dispatch: {} }
 permissions: { actions: read, contents: read, id-token: write }
 jobs:
   check:
-    uses: Sustenaut/pubdeploy/.github/workflows/deploy-check.yml@1e72f2b9084c23257168e0d215bf19909a9c7f29 # v0.23.0
+    uses: Sustenaut/pubdeploy/.github/workflows/deploy-check.yml@ae8f7ed2b532b84c888ea83b48b54af7feab0f0f # v0.23.1
     # The journal goes to storage's plane tenant. The zones are shared-infra's, which the
     # job can't check out, so the DNS record stays unknown there.
     with: { journal: 'https://storage.sustenaut.eu' }
